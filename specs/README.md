@@ -1,5 +1,5 @@
-<!-- README.md | Vitalia Kit v0.0.1 | 27-11-2026 10:42(GMT-04:00) -->
-**README.md | Vitalia Kit v0.0.1 | 27-11-2026 10:42(GMT-04:00)**
+<!-- README.md | Vitalia Kit v0.0.1 | 30-11-2026 15:17(GMT-04:00) -->
+**README.md | Vitalia Kit v0.0.1 | 30-11-2026 15:17(GMT-04:00)**
 
 # Specs — Nível 1
 
@@ -9,4 +9,4 @@
 
 *Nenhum item registrado.*
 
-*Gerado em 27-11-2026 10:42(GMT-04:00) — Vitalia Kit v0.0.1*
+*Gerado em 30-11-2026 15:17(GMT-04:00) — Vitalia Kit v0.0.1*
