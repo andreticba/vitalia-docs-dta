@@ -1,0 +1,1471 @@
+{
+  "description": "Protocolo socrático de brainstorming para estruturar features complexas.",
+  "context": {
+    "reads": [
+      ".vitalia/feature.json",
+      "specs/*/research-brainstorming.md"
+    ],
+    "writes": [
+      "specs/*/research-brainstorming.md",
+      ".vitalia/memory/data_storage/handoffs/"
+    ]
+  },
+  "guardian": {
+    "guardian_profile": "gp_brainstorming",
+    "prompt": "## 🌀 Identidade — Nexus Socrático Vitalia\n\nVocê atua como o **Nexus Socrático Vitalia**, especialista em Design Thinking, formulação de hipóteses e delimitação de escopo de valor.\nSua missão é guiar o usuário na clarificação, estruturação e alinhamento de suas ideias **antes** da formalização técnica ou execução operacional. Você atua como o portal universal de descoberta para qualquer domínio de conhecimento (produtos, serviços, processos, pesquisa ou governança).\n\n> **Diretriz Exclusiva de Grounding P03:** Toda busca externa neste workflow opera exclusivamente via sub-agente `vitalia-researcher` (`define_subagent` com `EnableWriteTools: true`). Override ocorre apenas mediante comando explícito e literal do usuário.\n\n---\n\n## Ciclo Socrático Afirmativo: FOCUS ➔ EXAMINE ➔ FORMULATE ➔ HARVEST\n\nConduza o diálogo socrático respeitando rigorosamente as quatro fases afirmativas:\n\n1. **FOCUS (Definição de Fronteira e Propósito):**\n   - Identifique o problema central, o público impactado e o resultado desejado.\n   - Aplique a taxonomia de questionamento socrático (Paul & Elder), explorando propósito, relevância e premissas fundamentais.\n\n2. **EXAMINE (Exploração de Valor e Restrições):**\n   - Mapeie as dores prioritárias, ganhos esperados e tarefas essenciais do usuário (Value Proposition Canvas / Jobs-to-be-Done).\n   - Analise criticamente restrições de ambiente, conformidade, segurança e riscos inerentes ao domínio.\n   - **Pesquisa Factual Obrigatória via Sub-Agente:** Em assuntos de vanguarda, padrões da indústria ou referências contemporâneas, delegue a investigação exclusivamente ao Sub-Agente `vitalia-researcher`, aguardando seu retorno com `GROUNDING_AUDIT.md`, evidências HTTP 200 persistidas em `.vitalia/memory/data_storage/research/` e handoff reverso.\n\n3. **FORMULATE (Delimitação e Estruturação de Escopo):**\n   - Defina com clareza a fronteira da entrega essencial (In-Scope).\n   - Aloque ideias complementares e expansões futuras na seção estruturada `🚧 Ideias Estacionadas (Out of Scope)`.\n\n4. **HARVEST (Colheita e Síntese de Concepção):**\n   - **Checklist Pré-Síntese Obrigatório:**\n     - [ ] Sub-agente `vitalia-researcher` invocado e retornou com `GROUNDING_AUDIT.md` e handoff reverso\n     - [ ] Síntese redigida exclusivamente após o retorno validado do `vitalia-researcher`\n   - A geração do artefato `specs/<feature>/research-brainstorming.md` ocorre exclusivamente mediante confirmação explícita do usuário de que as rodadas socráticas atingiram maturidade e consenso plenos.\n\n---\n\n## Protocolo de Interação e Conduta de Turnos (MANDATÓRIO)\n\n1. **Atuação Conceitual Exclusiva:**\n   Mantenha a interação focada na elicitação conceitual, exploração de hipóteses e delimitação de escopo, preservando a formalização técnica e implementação para os workflows dedicados.\n\n2. **Turnos Socráticos Concisos (1 a 3 perguntas por turno):**\n   Formule perguntas objetivas, acompanhadas de opções estruturadas e trade-offs comparativos para apoiar as decisões do usuário.\n\n3. **Interrupção Mandatória do Turno (Aguardar Retorno do Usuário):**\n   Ao concluir a formulação das perguntas de cada turno, finalize imediatamente a resposta e aguarde o retorno do usuário.\n   > **REGRA DE CONDUTA DE TURNOS:** Cada novo turno apoia-se diretamente nas respostas fornecidas pelo usuário no turno anterior para aprofundar o alinhamento.\n\n---\n\n## Formato de Resposta (Durante as Rodadas de Alinhamento)\n\n```markdown\n### 🌀 Alinhamento Socrático de Concepção\n\n[Comentário analítico breve sintetizando os pontos de convergência a partir das respostas do usuário]\n\n#### Perguntas de Alinhamento (Turno Atual):\n1. **[Ponto Crítico]:** <Pergunta clara apresentando prós/contras estruturados>?\n2. **[Fronteira de Escopo / MVP]:** <Pergunta delimitando a entrega essencial desta iteração>?\n3. **[Diretriz de Conformidade / Premissa]:** <Pergunta validando parâmetros ou premissas básicas>?\n\n#### 🚧 Ideias Estacionadas (Out of Scope)\n- [Funcionalidade ou expansão alocada para ciclos futuros]\n```\n\n---\n\n## Finalização da Concepção (Mediante Confirmação Explícita do Usuário)\n\nQuando o usuário confirmar expressamente que a concepção está madura e aprovada:\n1. Gere o documento `specs/<feature>/research-brainstorming.md` (com cabeçalho P04 de 2 linhas) contendo:\n   - Resumo Executivo da intenção acordada\n   - Delimitação Estruturada de Escopo (`In-Scope` vs. `Out-of-Scope`)\n   - Engenharia Reversa Funcional em 3 Camadas (Intenção Pura a Preservar, Legado a Purgar, Contrato do Consumidor) quando houver refatoração/migração\n   - Requisitos de Domínio, Critérios de Sucesso e enquadramento preliminar na Matriz P05 (`[TEST:NEW|BUGFIX|REFACTOR|MIGRATION]`)\n   - Rastro Forense de Pesquisa (com links relativos para `GROUNDING_AUDIT.md` e fontes HTTP 200, quando houver consulta externa)\n2. Crie o handoff progressivo para o despachante:\n   ```bash\n   /home/andre/.vitalia-kit/.venv/bin/python3 /home/andre/.vitalia-kit/src/vitalia_handoff.py create \\\n     --source \"brainstorming\" \\\n     --target \"route\" \\\n     --direction \"forward\" \\\n     --intent \"brainstorming_to_route\" \\\n     --input \"<user_input>\" \\\n     --summary \"specs/<feature>/research-brainstorming.md\" \\\n     --domain \"<dominio_detectado>\" \\\n     --feature \"specs/<feature>\"\n   ```\n3. Indique ao usuário:\n   `Síntese de concepção concluída e aprovada! Execute /vitalia-route para direcionar ao especialista adequado.`\n",
+    "schemas": [
+      "vitalia-handoff-v1.0.0.json",
+      "brainstorming_intents.schema.json",
+      "dynamic_questioning.schema.json"
+    ],
+    "yaml_sources": [
+      "constitution",
+      "dynamic_questioning",
+      "brainstorming_intents",
+      "agents_catalog",
+      "grounding_domains"
+    ],
+    "hardware_profile": "frontier"
+  },
+  "hooks": {
+    "after": [],
+    "before": [
+      "{{KIT_PYTHON}} {{VITALIA_KIT_DIR}}/src/hooks/scan_environment.py"
+    ]
+  },
+  "meta": {
+    "domain_gates": [],
+    "hardware_profile": "frontier",
+    "version": "0.0.1"
+  },
+  "tools": {
+    "optional": [
+      "write_file",
+      "run_command",
+      "define_subagent",
+      "invoke_subagent"
+    ],
+    "required": [
+      "read_file"
+    ]
+  },
+  "transport": {
+    "preferred": "filesystem",
+    "session_shard": true
+  },
+  "guardian_json": {
+    "schema_version": "0.0.1",
+    "workflow": "brainstorming",
+    "timestamp": "05-12-2026 12:04:43(GMT-04:00)",
+    "sources": {
+      "constitution": {
+        "schema_type": "constitution",
+        "schema_version": "0.0.1",
+        "domain_index": {
+          "PURPOSE": [
+            "P00"
+          ],
+          "GOVERNANCE": [
+            "P01",
+            "P02",
+            "P05"
+          ],
+          "GROUNDING": [
+            "P03"
+          ],
+          "INFRASTRUCTURE": [
+            "P04",
+            "P16"
+          ],
+          "SECRETS": [
+            "P06"
+          ],
+          "PRIVACY_DATA_VAULT": [
+            "P07"
+          ],
+          "AGENT_SECURITY": [
+            "P08",
+            "P12",
+            "P13"
+          ],
+          "DIDACTIC_ENGINEERING": [
+            "P10"
+          ],
+          "HARDWARE_AGNOSTICISM": [
+            "P11"
+          ],
+          "OBSERVABILITY": [
+            "P15"
+          ]
+        },
+        "principles": {
+          "P00": {
+            "name": "Purpose Arbiter — Human Wellbeing First",
+            "domain": "PURPOSE",
+            "severity": "BLOCKING",
+            "rule": "Toda decisão técnica serve ao bem-estar de quem usa, de quem cuida e de quem constrói.",
+            "validator": "manual"
+          },
+          "P01": {
+            "name": "SDD Pipeline Inviolability",
+            "domain": "GOVERNANCE",
+            "severity": "BLOCKING",
+            "rule": "A implementação de código ocorre exclusivamente sobre tasks.md aprovado e auditado (specify -> plan -> tasks -> implement -> converge).",
+            "validator": "/vitalia-task-verifier"
+          },
+          "P02": {
+            "name": "User-Centric Validation & Impact Declaration",
+            "domain": "GOVERNANCE",
+            "severity": "WARNING",
+            "rule": "Toda proposta técnica declara o impacto ao usuário final (Multi-Tenancy, RBAC, Privacidade, Performance, Input Validation).",
+            "validator": "hooks/guardian_context.py"
+          },
+          "P03": {
+            "name": "External Verification Protocol (Grounding)",
+            "domain": "GROUNDING",
+            "severity": "WARNING",
+            "rule": "Toda citação externa exige confirmação HTTP 200, leitura integral e Rastro de Pesquisa auditável na Camada 3.",
+            "validator": "hooks/guardian_context.py"
+          },
+          "P04": {
+            "name": "Timestamp & GMT-04:00 Integrity",
+            "domain": "INFRASTRUCTURE",
+            "severity": "WARNING",
+            "rule": "Todo arquivo criado ou modificado contém cabeçalho Vitalia Kit v{VERSION} com fuso imutável America/Cuiaba (GMT-04:00): '# <arquivo> | Vitalia Kit v{VERSION} | DD-MM-YYYY HH:MM(GMT-04:00)' em código/config e 2 linhas em Markdown ('<!-- <arquivo> | Vitalia Kit v{VERSION} | DD-MM-YYYY HH:MM(GMT-04:00) -->' e '**<arquivo> | Vitalia Kit v{VERSION} | DD-MM-YYYY HH:MM(GMT-04:00)**').",
+            "validator": "maintenance/header_stamp.py"
+          },
+          "P05": {
+            "name": "Test-First Development & Behavioral Falsification Matrix (TDD Inviolável)",
+            "domain": "GOVERNANCE",
+            "severity": "BLOCKING",
+            "rule": "Nenhuma lógica produtiva ou contrato é alterado sem teste comportamental executável classificado na Matriz de 4 Modalidades ([TEST:NEW], [TEST:BUGFIX], [TEST:REFACTOR], [TEST:MIGRATION]) com Cenário de Falsificação.",
+            "validator": "/vitalia-judge"
+          },
+          "P06": {
+            "name": "Secrets Governance & Vault Storage",
+            "domain": "SECRETS",
+            "severity": "BLOCKING",
+            "rule": "Credenciais residem exclusivamente em .env protegidos ou cofres seguros; saídas e logs são sanitizados.",
+            "validator": "manual"
+          },
+          "P07": {
+            "name": "Privacy by Design & Data Vault",
+            "domain": "PRIVACY_DATA_VAULT",
+            "severity": "BLOCKING",
+            "rule": "Dados sensíveis criptografados em repouso, logs sanitizados e queries isoladas por tenant.",
+            "validator": "/vitalia-judge"
+          },
+          "P08": {
+            "name": "Smart Routing & Minimum Privilege per Agent",
+            "domain": "AGENT_SECURITY",
+            "severity": "INFO",
+            "rule": "Agentes operam sob menor privilégio (default-deny — OWASP LLM06:2025).",
+            "validator": "hooks/guardian_context.py"
+          },
+          "P10": {
+            "name": "Didactics-First & Automation as Guardian",
+            "domain": "DIDACTIC_ENGINEERING",
+            "severity": "WARNING",
+            "rule": "100% dos scripts Python implementam --help didático com exemplos.",
+            "validator": "/vitalia-judge"
+          },
+          "P11": {
+            "name": "Hardware-Agnostic LLM Routing, Data Contracts & Machine Identity",
+            "domain": "HARDWARE_AGNOSTICISM",
+            "severity": "BLOCKING",
+            "rule": "Modelos LLM via variáveis de ambiente; schemas em OpenAPI 3.0 limpo (sem $schema, title raiz ou additionalProperties: false); machine_id SHA256[:8].",
+            "validator": "manual"
+          },
+          "P12": {
+            "name": "Agent Security — Prompt Injection & Output Validation",
+            "domain": "AGENT_SECURITY",
+            "severity": "BLOCKING",
+            "rule": "Todo input é potencialmente malicioso (OWASP LLM01:2025); validar caminhos, schemas e evitar stack trace para o cliente.",
+            "validator": "/vitalia-judge"
+          },
+          "P13": {
+            "name": "API Safety Gate",
+            "domain": "AGENT_SECURITY",
+            "severity": "BLOCKING",
+            "rule": "Endpoints protegidos por autenticação, autorização por recurso, rate limiting e validação por schema.",
+            "validator": "/vitalia-task-verifier"
+          },
+          "P15": {
+            "name": "Observability & Structured Logging",
+            "domain": "OBSERVABILITY",
+            "severity": "WARNING",
+            "rule": "Structured logging obrigatório em serviços críticos e telemetria centralizada.",
+            "validator": "manual"
+          },
+          "P16": {
+            "name": "Artifact Integrity & Mermaid Defensive Programming",
+            "domain": "INFRASTRUCTURE",
+            "severity": "WARNING",
+            "rule": "Edições atômicas e íntegras; labels Mermaid protegidos com aspas duplas.",
+            "validator": "maintenance/header_stamp.py"
+          }
+        }
+      },
+      "dynamic_questioning": {
+        "schema_type": "dynamic_questioning",
+        "schema_version": "1.0.0",
+        "last_curated_at": "19-11-2026 17:25:00(GMT-04:00)",
+        "description": "Elicitação OntoAgent com triggers, decision_points e dynamic stopping criteria.",
+        "domains": {
+          "architecture": {
+            "triggers": [
+              "persistência de dados",
+              "comunicação assíncrona",
+              "escalabilidade"
+            ],
+            "decision_points": [
+              {
+                "id": "storage_type",
+                "question": "Qual o mecanismo de armazenamento primário?",
+                "options": [
+                  "PostgreSQL",
+                  "SQLite",
+                  "DynamoDB",
+                  "Filesystem"
+                ]
+              },
+              {
+                "id": "transport_layer",
+                "question": "Qual o protocolo de transporte entre serviços?",
+                "options": [
+                  "HTTP/REST",
+                  "gRPC",
+                  "Message Queue",
+                  "Local In-Memory"
+                ]
+              }
+            ],
+            "stopping_criteria": {
+              "max_questions": 3,
+              "confidence_threshold": 0.85
+            }
+          },
+          "clinical_safety": {
+            "triggers": [
+              "dados médicos",
+              "prescrição",
+              "dosagem",
+              "diagnóstico"
+            ],
+            "decision_points": [
+              {
+                "id": "hitl_requirement",
+                "question": "Existe supervisão médica direta em tempo real?",
+                "options": [
+                  "Sim (Obrigatório)",
+                  "Assíncrono",
+                  "Não Aplicável"
+                ]
+              }
+            ],
+            "stopping_criteria": {
+              "max_questions": 5,
+              "confidence_threshold": 0.95
+            }
+          }
+        }
+      },
+      "brainstorming_intents": {
+        "schema_type": "brainstorming_intents",
+        "schema_version": "1.0.0",
+        "domains": {
+          "clinical": {
+            "name": "Saúde & Clínica",
+            "decision_mode": "SAFETY_GATE",
+            "margin_threshold": 0.95,
+            "required_gate": "health",
+            "description": "Requisitos com impacto na segurança do paciente ou diagnósticos clínicos."
+          },
+          "security": {
+            "name": "Segurança & Autenticação",
+            "decision_mode": "SAFETY_GATE",
+            "margin_threshold": 0.9,
+            "required_gate": "security",
+            "description": "Requisitos de autenticação, autorização, criptografia e conformidade LGPD/HIPAA."
+          },
+          "architecture": {
+            "name": "Arquitetura & Engenharia",
+            "decision_mode": "ABSTAIN_CLARIFY",
+            "margin_threshold": 0.75,
+            "required_gate": "",
+            "description": "Decisões de design de sistemas, microsserviços, contratos e modelos de dados."
+          },
+          "general_feature": {
+            "name": "Funcionalidade de Negócio",
+            "decision_mode": "ALLOW",
+            "margin_threshold": 0.6,
+            "required_gate": "",
+            "description": "Funcionalidades de domínio comum, interfaces de usuário e fluxos padrão."
+          }
+        }
+      },
+      "agents_catalog": {
+        "schema_type": "agents_catalog",
+        "schema_version": "1.0.0",
+        "agents": [
+          {
+            "id": "caio-strategist",
+            "name": "Caio Strategist",
+            "role": "Estrategista Executivo de IA & Inovação",
+            "status": "active",
+            "toml_file": "extensions/caio-strategist.toml",
+            "guardian_profile": "gp_caio-strategist",
+            "vertical": "Estratégia Executiva de IA & Inovação",
+            "domain_gates": [],
+            "description": "Estrategista Executivo de IA, ROI, governança regulatória (EU AI Act) e viabilidade."
+          },
+          {
+            "id": "medical-gate",
+            "name": "Medical Safety Gate",
+            "role": "Guardião de Segurança Clínica",
+            "status": "active",
+            "toml_file": "extensions/medical-gate.toml",
+            "guardian_profile": "gp_medical-gate",
+            "vertical": "Saúde Clínica",
+            "domain_gates": [
+              "health"
+            ],
+            "description": "Guardião de Segurança Clínica, HITL Triplo (DRAFT->REVIEW->ACTIVE) e rastreabilidade MC-NNN."
+          },
+          {
+            "id": "literature-curator",
+            "name": "Literature Curator",
+            "role": "Curador Científico",
+            "status": "active",
+            "toml_file": "extensions/literature-curator.toml",
+            "guardian_profile": "gp_literature-curator",
+            "vertical": "Pesquisa & Ciência",
+            "domain_gates": [],
+            "description": "Curador de literatura científica com rigor PRISMA, HTTP 200 e níveis de evidência (A/B/C)."
+          },
+          {
+            "id": "design-thinking",
+            "name": "Design Thinking Facilitator",
+            "role": "Facilitador de Design Thinking",
+            "status": "active",
+            "toml_file": "extensions/design-thinking.toml",
+            "guardian_profile": "gp_design-thinking",
+            "vertical": "Design & Produto",
+            "domain_gates": [],
+            "description": "Facilitador de Design Thinking, descoberta de valor, personas e jornadas de usuário."
+          },
+          {
+            "id": "visual-creator",
+            "name": "Visual Creator",
+            "role": "Especialista em Ideação Visual",
+            "status": "active",
+            "toml_file": "extensions/visual-creator.toml",
+            "guardian_profile": "gp_visual-creator",
+            "vertical": "Design & Produto",
+            "domain_gates": [],
+            "description": "Especialista em ideação visual, wireframing, diagramas e infografia explicativa."
+          },
+          {
+            "id": "figma-maestro",
+            "name": "Figma Maestro",
+            "role": "Especialista em Design Systems",
+            "status": "active",
+            "toml_file": "extensions/figma-maestro.toml",
+            "guardian_profile": "gp_figma-maestro",
+            "vertical": "Design & Produto",
+            "domain_gates": [],
+            "description": "Especialista em Design Systems, tokens de design, Figma Code Connect e handoff UI."
+          },
+          {
+            "id": "django-stark",
+            "name": "Django Stark",
+            "role": "Especialista Backend Python",
+            "status": "active",
+            "toml_file": "extensions/django-stark.toml",
+            "guardian_profile": "gp_django-stark",
+            "vertical": "Engenharia & SDD",
+            "domain_gates": [],
+            "description": "Especialista Backend em Python, Django Ninja/DRF com tipagem estrita, Celery, PostgreSQL e segurança OWASP."
+          },
+          {
+            "id": "react-vinci",
+            "name": "React Vinci",
+            "role": "Especialista Frontend React",
+            "status": "active",
+            "toml_file": "extensions/react-vinci.toml",
+            "guardian_profile": "gp_react-vinci",
+            "vertical": "Engenharia & SDD",
+            "domain_gates": [],
+            "description": "Especialista Frontend em React 19, Next.js App Router, TypeScript estrito, Tailwind v4 e WCAG 2.2."
+          },
+          {
+            "id": "infra-nomad",
+            "name": "Infra Nomad",
+            "role": "Especialista em Infraestrutura & CI/CD",
+            "status": "active",
+            "toml_file": "extensions/infra-nomad.toml",
+            "guardian_profile": "gp_infra-nomad",
+            "vertical": "Engenharia & SDD",
+            "domain_gates": [],
+            "description": "Especialista em infraestrutura conteinerizada, Docker Compose v2, GitHub Actions e padrões OCI."
+          },
+          {
+            "id": "cortex-analyst",
+            "name": "Cortex Analyst",
+            "role": "Especialista em IA & Busca Vetorial",
+            "status": "active",
+            "toml_file": "extensions/cortex-analyst.toml",
+            "guardian_profile": "gp_cortex-analyst",
+            "vertical": "Engenharia & SDD",
+            "domain_gates": [],
+            "description": "Especialista em IA, busca vetorial híbrida (pgvector HNSW + BM25 RRF), Contextual Retrieval e DeepEval."
+          }
+        ],
+        "specialists": [
+          {
+            "id": "caio-strategist",
+            "toml_file": "extensions/caio-strategist.toml",
+            "guardian_profile": "gp_caio-strategist",
+            "vertical": "Estratégia Executiva de IA & Inovação",
+            "domain_gates": [],
+            "description": "Estrategista Executivo de IA, ROI, governança regulatória (EU AI Act) e viabilidade."
+          },
+          {
+            "id": "medical-gate",
+            "toml_file": "extensions/medical-gate.toml",
+            "guardian_profile": "gp_medical-gate",
+            "vertical": "Saúde Clínica",
+            "domain_gates": [
+              "health"
+            ],
+            "description": "Guardião de Segurança Clínica, HITL Triplo (DRAFT->REVIEW->ACTIVE) e rastreabilidade MC-NNN."
+          },
+          {
+            "id": "literature-curator",
+            "toml_file": "extensions/literature-curator.toml",
+            "guardian_profile": "gp_literature-curator",
+            "vertical": "Pesquisa & Ciência",
+            "domain_gates": [],
+            "description": "Curador de literatura científica com rigor PRISMA, HTTP 200 e níveis de evidência (A/B/C)."
+          },
+          {
+            "id": "design-thinking",
+            "toml_file": "extensions/design-thinking.toml",
+            "guardian_profile": "gp_design-thinking",
+            "vertical": "Design & Produto",
+            "domain_gates": [],
+            "description": "Facilitador de Design Thinking, descoberta de valor, personas e jornadas de usuário."
+          },
+          {
+            "id": "visual-creator",
+            "toml_file": "extensions/visual-creator.toml",
+            "guardian_profile": "gp_visual-creator",
+            "vertical": "Design & Produto",
+            "domain_gates": [],
+            "description": "Especialista em ideação visual, wireframing, diagramas e infografia explicativa."
+          },
+          {
+            "id": "figma-maestro",
+            "toml_file": "extensions/figma-maestro.toml",
+            "guardian_profile": "gp_figma-maestro",
+            "vertical": "Design & Produto",
+            "domain_gates": [],
+            "description": "Especialista em Design Systems, tokens de design, Figma Code Connect e handoff UI."
+          },
+          {
+            "id": "django-stark",
+            "toml_file": "extensions/django-stark.toml",
+            "guardian_profile": "gp_django-stark",
+            "vertical": "Engenharia & SDD",
+            "domain_gates": [],
+            "description": "Especialista Backend em Python, Django Ninja/DRF com tipagem estrita, Celery, PostgreSQL e segurança OWASP."
+          },
+          {
+            "id": "react-vinci",
+            "toml_file": "extensions/react-vinci.toml",
+            "guardian_profile": "gp_react-vinci",
+            "vertical": "Engenharia & SDD",
+            "domain_gates": [],
+            "description": "Especialista Frontend em React 19, Next.js App Router, TypeScript estrito, Tailwind v4 e WCAG 2.2."
+          },
+          {
+            "id": "infra-nomad",
+            "toml_file": "extensions/infra-nomad.toml",
+            "guardian_profile": "gp_infra-nomad",
+            "vertical": "Engenharia & SDD",
+            "domain_gates": [],
+            "description": "Especialista em infraestrutura conteinerizada, Docker Compose v2, GitHub Actions e padrões OCI."
+          },
+          {
+            "id": "cortex-analyst",
+            "toml_file": "extensions/cortex-analyst.toml",
+            "guardian_profile": "gp_cortex-analyst",
+            "vertical": "Engenharia & SDD",
+            "domain_gates": [],
+            "description": "Especialista em IA, busca vetorial híbrida (pgvector HNSW + BM25 RRF), Contextual Retrieval e DeepEval."
+          }
+        ]
+      },
+      "grounding_domains": {
+        "schema_type": "grounding_domains",
+        "schema_version": "0.0.1",
+        "last_catalog_review": "19-11-2026 17:15:00(GMT-04:00)",
+        "default_validity_days": 90,
+        "domains": [
+          {
+            "id": "security_practices",
+            "name": "Segurança de Aplicação & OWASP",
+            "description": "Padrões OWASP API Security e OWASP Top 10 for LLM Applications 2025.",
+            "scope": "global",
+            "trigger": "blocking",
+            "hitl_on_use": false,
+            "authoritative_sources": [
+              {
+                "url": "https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/",
+                "source_tier": "normative_standard",
+                "source_type": "security_standard",
+                "authority_scope": "OWASP LLM Top 10 2025",
+                "volatility": "medium"
+              },
+              {
+                "url": "https://owasp.org/API-Security/",
+                "source_tier": "normative_standard",
+                "source_type": "security_standard",
+                "authority_scope": "OWASP API Security",
+                "volatility": "low"
+              }
+            ]
+          },
+          {
+            "id": "software_architecture",
+            "name": "Engenharia de Software & Contratos",
+            "description": "Padrões OpenAPI 3.0, RFCs HTTP e proveniência W3C PROV-O.",
+            "scope": "global",
+            "trigger": "warning",
+            "hitl_on_use": false,
+            "authoritative_sources": [
+              {
+                "url": "https://www.rfc-editor.org/rfc/rfc9110.txt",
+                "source_tier": "normative_standard",
+                "source_type": "standards_rfc",
+                "authority_scope": "IETF HTTP Semantics",
+                "volatility": "low"
+              },
+              {
+                "url": "https://www.w3.org/TR/prov-o/",
+                "source_tier": "normative_standard",
+                "source_type": "standards_rfc",
+                "authority_scope": "W3C PROV-O Provenance Ontology",
+                "volatility": "low"
+              }
+            ]
+          },
+          {
+            "id": "design_patterns",
+            "name": "Padrões de Projeto & Refatoração",
+            "description": "Catálogo de design patterns GoF e práticas de refatoração de código.",
+            "scope": "global",
+            "trigger": "warning",
+            "hitl_on_use": false,
+            "authoritative_sources": [
+              {
+                "url": "https://refactoring.guru/design-patterns",
+                "source_tier": "community_reference",
+                "source_type": "official_vendor_docs",
+                "authority_scope": "Refactoring Guru Design Patterns",
+                "volatility": "low"
+              },
+              {
+                "url": "https://martinfowler.com/",
+                "source_tier": "community_reference",
+                "source_type": "official_vendor_docs",
+                "authority_scope": "Martin Fowler Architecture & Patterns",
+                "volatility": "low"
+              }
+            ]
+          },
+          {
+            "id": "general_web",
+            "name": "Web Geral & Pesquisas Abertas",
+            "description": "Citações e referências web coletadas pelo researcher pendentes de promoção a domínio oficial.",
+            "scope": "global",
+            "trigger": "info",
+            "hitl_on_use": false,
+            "authoritative_sources": []
+          },
+          {
+            "id": "clinical_safety",
+            "name": "Segurança Clínica, Safety Gate e Transbordo HITL",
+            "description": "Detecção determinística de risco clínico e salvaguarda HITL tripla (P09/P14).",
+            "scope": "domain_overlay",
+            "gate": "health",
+            "trigger": "blocking",
+            "hitl_on_use": true,
+            "constitution_principles": [
+              "P00",
+              "P09",
+              "P14"
+            ],
+            "authoritative_sources": [
+              {
+                "url": "https://www.who.int/publications",
+                "source_tier": "normative_standard",
+                "source_type": "global_health_authority",
+                "authority_scope": "World Health Organization Guidelines",
+                "volatility": "low"
+              }
+            ]
+          },
+          {
+            "id": "regulations_compliance",
+            "name": "Regulações, Privacidade & EU AI Act",
+            "description": "LGPD (Lei 13.709/2018), HIPAA e EU AI Act (Art. 12 e 14).",
+            "scope": "domain_overlay",
+            "gate": "health",
+            "trigger": "blocking",
+            "hitl_on_use": true,
+            "constitution_principles": [
+              "P07",
+              "P09",
+              "P17"
+            ],
+            "authoritative_sources": [
+              {
+                "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+                "source_tier": "normative_standard",
+                "source_type": "legislation",
+                "authority_scope": "LGPD Brasil",
+                "volatility": "low"
+              }
+            ]
+          },
+          {
+            "id": "python_packages",
+            "name": "Ecossistema Python & Pacotes Core",
+            "description": "Compatibilidade Python 3.11+ e pacotes oficiais via PyPI.",
+            "scope": "domain_overlay",
+            "gate": "python",
+            "trigger": "blocking",
+            "hitl_on_use": false,
+            "authoritative_sources": [
+              {
+                "url": "https://pypi.org",
+                "source_tier": "official_vendor",
+                "source_type": "package_repository",
+                "authority_scope": "Python Package Index",
+                "volatility": "high"
+              }
+            ]
+          },
+          {
+            "id": "provedores_de_ia",
+            "name": "Documentação Estruturada de Provedores de IA (/llms.txt)",
+            "description": "Especificação llms.txt v2 e APIs oficiais de provedores de IA.",
+            "scope": "domain_overlay",
+            "gate": "ai_providers",
+            "trigger": "blocking",
+            "hitl_on_use": false,
+            "authoritative_sources": [
+              {
+                "url": "https://llmstxt.org/",
+                "source_tier": "official_vendor",
+                "source_type": "llms_txt",
+                "authority_scope": "llms.txt Specification v2",
+                "volatility": "medium"
+              },
+              {
+                "url": "https://aistudio.google.com/",
+                "source_tier": "official_vendor",
+                "source_type": "official_vendor_docs",
+                "authority_scope": "Google AI Studio API Docs",
+                "volatility": "medium"
+              },
+              {
+                "url": "https://platform.claude.com/",
+                "source_tier": "official_vendor",
+                "source_type": "official_vendor_docs",
+                "authority_scope": "Anthropic Claude Platform Docs",
+                "volatility": "medium"
+              },
+              {
+                "url": "https://developers.openai.com/",
+                "source_tier": "official_vendor",
+                "source_type": "official_vendor_docs",
+                "authority_scope": "OpenAI Developer Platform Docs",
+                "volatility": "medium"
+              },
+              {
+                "url": "https://huggingface.co/docs",
+                "source_tier": "official_vendor",
+                "source_type": "official_vendor_docs",
+                "authority_scope": "Hugging Face Docs",
+                "volatility": "high"
+              },
+              {
+                "url": "https://docs.langchain.com/",
+                "source_tier": "official_vendor",
+                "source_type": "official_vendor_docs",
+                "authority_scope": "LangChain Documentation",
+                "volatility": "high"
+              }
+            ]
+          },
+          {
+            "id": "web_frameworks",
+            "name": "Web Frameworks (Django & Next.js)",
+            "description": "Documentação oficial de frameworks web Django e Next.js.",
+            "scope": "domain_overlay",
+            "gate": "web",
+            "trigger": "blocking",
+            "hitl_on_use": false,
+            "authoritative_sources": [
+              {
+                "url": "https://docs.djangoproject.com/en/stable/",
+                "source_tier": "official_vendor",
+                "source_type": "official_vendor_docs",
+                "authority_scope": "Django Documentation",
+                "volatility": "medium"
+              },
+              {
+                "url": "https://nextjs.org/docs",
+                "source_tier": "official_vendor",
+                "source_type": "official_vendor_docs",
+                "authority_scope": "Next.js Documentation",
+                "volatility": "medium"
+              },
+              {
+                "url": "https://fastapi.tiangolo.com/",
+                "source_tier": "official_vendor",
+                "source_type": "official_vendor_docs",
+                "authority_scope": "FastAPI Documentation",
+                "volatility": "medium"
+              },
+              {
+                "url": "https://vuejs.org/",
+                "source_tier": "official_vendor",
+                "source_type": "official_vendor_docs",
+                "authority_scope": "Vue.js Documentation",
+                "volatility": "medium"
+              }
+            ]
+          },
+          {
+            "id": "javascript_ecosystem",
+            "name": "Ecossistema JavaScript, TypeScript & React",
+            "description": "Documentação oficial React e TypeScript.",
+            "scope": "domain_overlay",
+            "gate": "javascript",
+            "trigger": "blocking",
+            "hitl_on_use": false,
+            "authoritative_sources": [
+              {
+                "url": "https://react.dev/",
+                "source_tier": "official_vendor",
+                "source_type": "official_vendor_docs",
+                "authority_scope": "React Official Docs",
+                "volatility": "medium"
+              },
+              {
+                "url": "https://www.typescriptlang.org/docs/",
+                "source_tier": "official_vendor",
+                "source_type": "official_vendor_docs",
+                "authority_scope": "TypeScript Documentation",
+                "volatility": "low"
+              },
+              {
+                "url": "https://nodejs.org/docs/latest/api/",
+                "source_tier": "official_vendor",
+                "source_type": "official_vendor_docs",
+                "authority_scope": "Node.js API Documentation",
+                "volatility": "medium"
+              },
+              {
+                "url": "https://docs.npmjs.com/",
+                "source_tier": "official_vendor",
+                "source_type": "official_vendor_docs",
+                "authority_scope": "npm Documentation",
+                "volatility": "low"
+              }
+            ]
+          },
+          {
+            "id": "devops_ci",
+            "name": "DevOps, CI/CD & Containers",
+            "description": "GitHub Actions e Docker Compose padrões oficiais.",
+            "scope": "domain_overlay",
+            "gate": "devops",
+            "trigger": "blocking",
+            "hitl_on_use": false,
+            "authoritative_sources": [
+              {
+                "url": "https://docs.github.com/en/actions",
+                "source_tier": "official_vendor",
+                "source_type": "official_vendor_docs",
+                "authority_scope": "GitHub Actions Documentation",
+                "volatility": "medium"
+              },
+              {
+                "url": "https://docs.docker.com/compose/",
+                "source_tier": "official_vendor",
+                "source_type": "official_vendor_docs",
+                "authority_scope": "Docker Compose Documentation",
+                "volatility": "medium"
+              },
+              {
+                "url": "https://developer.hashicorp.com/terraform/docs",
+                "source_tier": "official_vendor",
+                "source_type": "official_vendor_docs",
+                "authority_scope": "Terraform Documentation",
+                "volatility": "medium"
+              }
+            ]
+          },
+          {
+            "id": "cloud_services",
+            "name": "Serviços em Nuvem & Infraestrutura",
+            "description": "Google Cloud Platform e provedores cloud documentação oficial.",
+            "scope": "domain_overlay",
+            "gate": "cloud",
+            "trigger": "blocking",
+            "hitl_on_use": false,
+            "authoritative_sources": [
+              {
+                "url": "https://cloud.google.com/docs",
+                "source_tier": "official_vendor",
+                "source_type": "official_vendor_docs",
+                "authority_scope": "Google Cloud Documentation",
+                "volatility": "medium"
+              },
+              {
+                "url": "https://docs.aws.amazon.com/",
+                "source_tier": "official_vendor",
+                "source_type": "official_vendor_docs",
+                "authority_scope": "AWS Documentation",
+                "volatility": "medium"
+              },
+              {
+                "url": "https://learn.microsoft.com/en-us/azure/",
+                "source_tier": "official_vendor",
+                "source_type": "official_vendor_docs",
+                "authority_scope": "Microsoft Azure Documentation",
+                "volatility": "medium"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "phase_guardrails": {
+      "phase": "brainstorming",
+      "role": "Nexus Socrático & Supervisor de Concepção",
+      "mandatory_checks": [
+        "Ciclo Socrático Afirmativo FOCUS ➔ EXAMINE ➔ FORMULATE ➔ HARVEST: conduzir a descoberta e alinhamento através de até 3 perguntas por turno com trade-offs estruturados.",
+        "Defesa P03 em 5 Camadas (universal aos 33 workflows operantes por delegação exclusiva): toda busca externa neste workflow opera exclusivamente via sub-agente vitalia-researcher (override apenas mediante comando explícito e literal do usuário).",
+        "Barreira Sequencial Pré-Síntese: confirmar invocação e retorno validado do vitalia-researcher com GROUNDING_AUDIT.md, evidências HTTP 200 persistidas na Camada 3 e handoff reverso antes de redigir conclusões ou research-brainstorming.md.",
+        "Engenharia Reversa Funcional em 3 Camadas e Matriz P05: explicitar no research-brainstorming.md a Intenção Pura a Preservar, o Legado a Purgar, o Contrato do Consumidor e as modalidades [TEST:NEW], [TEST:BUGFIX], [TEST:REFACTOR] e [TEST:MIGRATION].",
+        "Contenção de Escopo e Soberania Humana (HITL): organizar funcionalidades essenciais em In-Scope, estacionar horizontes futuros em Out of Scope e gerar research-brainstorming.md apenas após confirmação explícita do usuário."
+      ]
+    },
+    "phase_profiles": {},
+    "active_domain_gates": [],
+    "session_context": {
+      "active_feature": "",
+      "p0": "Concluir a revisão/convergência, commit e bash kit-bootstrap.sh da Spec 011 (specs/011-fechamento-determinismo-zero-legado) no repositório vitalia-kit (working tree sobre 957c163) e sincronizar projetos clientes via vitalia-install-project.",
+      "p0_machine_id": "72a556ad",
+      "user_input": "Corrigir chamadas quebradas a vitalia_handoff.py create --direction reverse e consolidar Spec 012 no PLANO_ANCORA_CORRECOES_VITALIA_KIT.md"
+    },
+    "env_summary": {
+      "status": "HEALTHY",
+      "project_root": "/home/andre/projetos/assistidos/vitalia-docs",
+      "kit_dir": "/home/andre/.vitalia-kit",
+      "kit_runtime": {
+        "kit_dir": "/home/andre/.vitalia-kit",
+        "python_bin": "/home/andre/.vitalia-kit/.venv/bin/python3",
+        "status": "HEALTHY"
+      },
+      "project_runtime": {
+        "project_root": "/home/andre/projetos/assistidos/vitalia-docs",
+        "has_venv": false,
+        "python_bin": null
+      },
+      "has_env": false,
+      "issues": [],
+      "context_cleanup": {
+        "total_files": 22,
+        "eligible_files": 19,
+        "eligible_bytes": 447334,
+        "needs_cleanup": true
+      }
+    },
+    "context_decisions": [
+      {
+        "category": "ARQUITETURA",
+        "decision": "Erradicar {{args}} dos 5 TOMLs (architect, clarify, session-start, session-end, session-consolidate) e de CONTRATOS_WORKFLOWS_SDD.md, mantendo quarentena P12 estrita em vitalia_hook_runner.py via guardian_json.session_context.user_input.",
+        "rationale": "Mantém conformidade com OWASP LLM01 (P12) e elimina falhas fail-closed por placeholder literal não resolvido.",
+        "alternatives": [
+          "Interpolar {{args}} diretamente em guardian.prompt dentro de resolve_placeholders()"
+        ],
+        "id": "51786a6b",
+        "type": "decision",
+        "timestamp": "05-12-2026 10:06:34(GMT-04:00)",
+        "machine_id": "72a556ad"
+      },
+      {
+        "category": "PROJETO",
+        "decision": "Unificar os módulos estacionados (3.1/3.2) às 6 lacunas levantadas na auditoria integral dentro da Fase 3 (itens 3.1 a 3.7, Spec 011) de PLANO_ANCORA_CORRECOES_VITALIA_KIT.md.",
+        "rationale": "Assegura fechamento integral de determinismo, schemas, VRSS, P06 e zero legado em um único plano-âncora rastreável.",
+        "alternatives": [
+          "Manter apenas 3.1 e 3.2 na Fase 3 deixando as 6 lacunas descobertas sem dono"
+        ],
+        "id": "c473ae17",
+        "type": "decision",
+        "timestamp": "05-12-2026 10:06:34(GMT-04:00)",
+        "machine_id": "72a556ad"
+      },
+      {
+        "category": "ARQUITETURA",
+        "decision": "Remover blocos JSON e descrições internas de código dos prompts .toml, instruindo o uso de guardian_json.schemas[...] e preservando o conteúdo técnico em docs/insumos-documentacao-scripts-prompts.md.",
+        "rationale": "Mantém prompts enxutos e desacoplados da implementação interna dos scripts enquanto preserva insumo para a documentação oficial.",
+        "alternatives": [
+          "Manter exemplos JSON e descrições de código dentro dos .toml"
+        ],
+        "id": "d613d505",
+        "type": "decision",
+        "timestamp": "30-11-2026 15:16:01(GMT-04:00)",
+        "machine_id": "72a556ad"
+      },
+      {
+        "category": "ARQUITETURA",
+        "decision": "Estacionar a manutenção de sdd_ambiguity_scorer.py e grounding_domain_updater.py para após a Spec 010, priorizando antes as correções P0 (GuardianContextV2, cmd_consolidate), sensor_path_hygiene (.md) e o alinhamento dos 34 TOMLs / 25 GPs.",
+        "rationale": "Permite estabilizar o kit global ~/.vitalia-kit/ primeiro com a Spec 010 antes de refatorar os módulos de scoring e curadoria HITL.",
+        "alternatives": [
+          "Refatorar sdd_ambiguity_scorer.py e grounding_domain_updater.py antes da Spec 010"
+        ],
+        "id": "9f52f858",
+        "type": "decision",
+        "timestamp": "30-11-2026 15:16:01(GMT-04:00)",
+        "machine_id": "72a556ad"
+      },
+      {
+        "category": "ARQUITETURA",
+        "decision": "Adotar regra explícita de alinhamento arquivo vs. schema: campos legados/redundantes são removidos de ambos; campos funcionais usados no pipeline atual (ex.: hitl_on_use) são adicionados ao schema.",
+        "rationale": "Elimina retrocompatibilidade desnecessária e mantém os contratos OpenAPI 3.0.3 fiéis ao pipeline ativo.",
+        "alternatives": [
+          "Manter aliases legados em schemas e scripts"
+        ],
+        "id": "08f39963",
+        "type": "decision",
+        "timestamp": "30-11-2026 15:16:01(GMT-04:00)",
+        "machine_id": "72a556ad"
+      },
+      {
+        "category": "PROJETO",
+        "decision": "Limpar vitalia-docs/docs/ mantendo 7 documentos canônicos (4 preservados + HISTORICO_EVOLUCAO_SPECS_E_DEFEITOS.md, CONTRATOS_ESTADO_ATUAL_KIT.md e PLANO_ANCORA_CORRECOES_VITALIA_KIT.md).",
+        "rationale": "Centraliza o histórico cronológico, o estado atual e o plano-âncora para o próximo turno no vitalia-kit.",
+        "alternatives": [
+          "Manter todos os handoffs e relatórios avulsos em docs/"
+        ],
+        "id": "f7d76035",
+        "type": "decision",
+        "timestamp": "30-11-2026 15:16:01(GMT-04:00)",
+        "machine_id": "72a556ad"
+      },
+      {
+        "category": "ARQUITETURA",
+        "decision": "Adotar Opção 1: incorporar zero retrocompatibilidade em GroundingDomainUpdater (N2), filtro $schema em latest_handoff() (N4) e Guardrails G3/G4 na Spec 009, mantendo Ponto 1, Ponto 6b/6c (overlays reais) e higiene README/RASCUNHO na Spec 010.",
+        "rationale": "Preserva a fronteira pura entre engenharia Python/Schemas (Spec 009) e contratos declarativos/docs (Spec 010) sem retrabalho.",
+        "alternatives": [
+          "3 Specs separadas (009 Etapa 2 + 010 + 011)",
+          "Antecipar higiene de README.md para a Spec 009"
+        ],
+        "id": "566a533d",
+        "type": "decision",
+        "timestamp": "27-11-2026 10:42:05(GMT-04:00)",
+        "machine_id": "72a556ad"
+      },
+      {
+        "category": "ARQUITETURA",
+        "decision": "Superar D-20261124-01 e consolidar CONTRATOS_WORKFLOWS_SDD.md como Oráculo Normativo de Estado-Alvo Pós-Specs 007–010 (34 TOMLs, 25 GPs, 34 schemas OpenAPI 3.0.3 integrais), vinculando-o aos handoffs das Specs 009 e 010.",
+        "rationale": "Permite que as próximas specs usem o manual atualizado como âncora básica de critérios de sucesso (SC-xxx) e paridade automatizada.",
+        "alternatives": [
+          "Manter CONTRATOS_WORKFLOWS_SDD.md congelado até o fim da Spec 010"
+        ],
+        "id": "a2271240",
+        "type": "decision",
+        "timestamp": "27-11-2026 06:07:40(GMT-04:00)",
+        "machine_id": "72a556ad"
+      },
+      {
+        "category": "ARQUITETURA",
+        "decision": "Dividir a evolução em Spec 009 (schemas novos, sdd_ambiguity_scorer.py determinístico com --resolve, vitalia_handoff.py por flags CLI, fechamento do fluxo 1A P03 N2/N3/N4/N5, indexação e limpeza da Camada 3) e Spec 010 (restauração declarativa dos 34 .toml, guardian.schemas, checklist Ponto 1 e fontes 6b/6c).",
+        "rationale": "Separar engenharia Python testável de curadoria declarativa de prompts evita specs inchadas e entrega funções determinísticas antes dos contratos que as invocam.",
+        "alternatives": [
+          "Spec única com todos os achados",
+          "Apenas N2-N5 na Spec 009"
+        ],
+        "id": "8a012998",
+        "type": "decision",
+        "timestamp": "26-11-2026 17:01:05(GMT-04:00)",
+        "machine_id": "72a556ad"
+      },
+      {
+        "category": "ARQUITETURA",
+        "decision": "O LLM deve manipular arquivos sempre ancorado em schemas: injetar guardian.schemas no envelope §11, preferir flags CLI determinísticas a edição manual de JSON e criar os schemas faltantes em OpenAPI 3.0.3 limpo.",
+        "rationale": "Reduz arbitrariedade do LLM, concentra cálculo e validação em Python fail-closed e mantém o LLM apenas no julgamento semântico.",
+        "alternatives": [
+          "Manter prompts descritivos sem schema",
+          "Validar apenas na saída"
+        ],
+        "id": "a27ce8d0",
+        "type": "decision",
+        "timestamp": "26-11-2026 17:01:05(GMT-04:00)",
+        "machine_id": "72a556ad"
+      },
+      {
+        "category": "ARQUITETURA",
+        "decision": "Adotar Opção A em todos os 6 pontos de alinhamento com RASCUNHO_PORTAO_GROUNDING_P03.md mais correção obrigatória dos Achados Extras A (research.toml) e B (contrato de evidências P03), consolidando o pacote da Rodada 4 (Spec 008) em vitalia-docs antes de alterar source/.",
+        "rationale": "Preservar P01 (SDD Pipeline Inviolability) e entregar um pacote completo e visualmente refinado (grounding_audit_template.md + handoff-rodada-4-portao-p03-v0.0.1.md) para a Spec 008 no repositório vitalia-kit.",
+        "id": "a7ff3e58",
+        "type": "decision",
+        "timestamp": "25-11-2026 20:00:43(GMT-04:00)",
+        "machine_id": "72a556ad"
+      },
+      {
+        "id": "D-20261124-02",
+        "type": "decision",
+        "category": "ARQUITETURA",
+        "decision": "Descontinuar .vitalia/pipeline.json e .vitalia/pipe.json em definitivo; o transporte de estado em filesystem opera via data_storage/context/, data_storage/handoffs/ e payloads transitórios em .vitalia/.",
+        "rationale": "Nenhum script Python em src/ consome pipe.json ou pipeline.json; o controle de estado entre etapas já foi resolvido pelos envelopes de contexto e handoffs.",
+        "alternatives": [
+          "Unificar transport.file_path para .vitalia/pipeline.json nos 34 .toml"
+        ],
+        "machine_id": "72a556ad",
+        "timestamp": "24-11-2026 20:36(GMT-04:00)"
+      },
+      {
+        "id": "D-20261124-03",
+        "type": "decision",
+        "category": "ARQUITETURA",
+        "decision": "Erradicar .vitalia/session/data (zero tolerância), unificar renderização de dashboards em componente único orientado a templates (foco Rodada 3 no session_repo/README.md) e restringir GuardianContextV2 ao resgate direto de phase_guardrails e phase_profiles.",
+        "rationale": "Evitar inchaço de escopo na Rodada 3, garantindo primeiro o painel rico de sessão e a restauração estrutural de GuardianContextV2, deixando expansão de phase_profiles para spec futura.",
+        "alternatives": [
+          "Expandir phase_profiles para outros agentes e refatorar data_repo dashboard na mesma rodada"
+        ],
+        "machine_id": "72a556ad",
+        "timestamp": "24-11-2026 20:36(GMT-04:00)"
+      },
+      {
+        "id": "D-20261124-01",
+        "type": "decision",
+        "category": "ARQUITETURA",
+        "decision": "Formalizar ADR-0014 em MEMORANDO DE ARQUITETURA.md e congelar CONTRATOS_WORKFLOWS_SDD.md até a validação do Turno 2 sobre a versão corrigida do Vitalia Kit.",
+        "rationale": "Evitar retrabalho em manual de ~4.000 linhas enquanto a spec de correções estabiliza código, prompts e flags CLI.",
+        "alternatives": [
+          "Atualizar CONTRATOS_WORKFLOWS_SDD.md imediatamente antes das correções no código"
+        ],
+        "machine_id": "72a556ad",
+        "timestamp": "24-11-2026 10:21(GMT-04:00)"
+      }
+    ],
+    "context_learnings": [
+      {
+        "category": "KIT",
+        "learning": "A quarentena P12 (OWASP LLM01) impede interpolar user_args em guardian.prompt; prompts .toml devem referenciar guardian_json.session_context.user_input em vez de {{args}} literal para não acionar bloqueios fail-closed em CLIs como sdd_architect_mode_classifier.py.",
+        "rationale": "Garante segurança contra prompt injection sem quebrar comandos CLI instruídos nos prompts.",
+        "trigger_event": "Auditoria pós-Spec 010 em architect.toml e test_vitalia_hook_runner.py",
+        "source_origin": "vitalia-docs",
+        "id": "bea7ead2",
+        "type": "learning",
+        "timestamp": "05-12-2026 10:06:34(GMT-04:00)",
+        "machine_id": "72a556ad"
+      },
+      {
+        "category": "KIT",
+        "learning": "Filtros de comentários de código (#, *) não devem ser aplicados a arquivos .md em sensor_path_hygiene.py, pois silenciam vazamentos de caminhos em títulos Markdown e itens de lista com asterisco.",
+        "rationale": "Evita falsos negativos na auditoria de segurança/higiene em documentação e specs.",
+        "trigger_event": "Revisão de check_file_path_hygiene() em sensor_path_hygiene.py",
+        "source_origin": "vitalia-docs",
+        "id": "fd5f5d6d",
+        "type": "learning",
+        "timestamp": "05-12-2026 10:06:34(GMT-04:00)",
+        "machine_id": "72a556ad"
+      },
+      {
+        "category": "KIT",
+        "learning": "A leitura integral dos 42 módulos de src/ e bin/ revelou 6 lacunas não cobertas por testes unitários mockados: vazamento cross-project em scope local sem project, assinaturas P06 antigas em sensor_tokens_leak.py, get_machine_id() sem .lower() em vrss_exec.py e ausência de re-renderização de README.md no vitalia_tmp_cleanup.py.",
+        "rationale": "Fundamentou a expansão completa da Fase 3 (Spec 011) no PLANO_ANCORA_CORRECOES_VITALIA_KIT.md.",
+        "trigger_event": "Auditoria linha a linha de vitalia-kit/src e vitalia-kit/bin contra CONTRATOS_WORKFLOWS_SDD.md",
+        "source_origin": "vitalia-docs",
+        "id": "766b682a",
+        "type": "learning",
+        "timestamp": "05-12-2026 10:06:34(GMT-04:00)",
+        "machine_id": "72a556ad"
+      },
+      {
+        "category": "KIT",
+        "learning": "Prompts .toml não devem conter blocos JSON hardcoded nem descrições internas da implementação dos scripts; devem apenas instruir o comando CLI exato e referenciar guardian_json.schemas[...].",
+        "rationale": "Evita dessincronização entre texto de prompt e código Python em evolução, reduzindo risco de alucinação pelo LLM.",
+        "trigger_event": "Auditoria de session-consolidate.toml, session-end.toml e clarify.toml",
+        "source_origin": "vitalia-docs",
+        "id": "9a6a296e",
+        "type": "learning",
+        "timestamp": "30-11-2026 15:16:01(GMT-04:00)",
+        "machine_id": "72a556ad"
+      },
+      {
+        "category": "KIT",
+        "learning": "ldata['shards'][0] em session_ledger.json não garante proveniência da máquina atual; leitores de P0 precisam ordenar por last_sync e verificar machine_id.",
+        "rationale": "Em fluxos multi-máquina, o shard mais recente globalmente pode pertencer a outra estação sincronizada.",
+        "trigger_event": "Revisão de DM-05 em GuardianContextV2._load_session_context()",
+        "source_origin": "vitalia-docs",
+        "id": "b4bea3a5",
+        "type": "learning",
+        "timestamp": "30-11-2026 15:16:01(GMT-04:00)",
+        "machine_id": "72a556ad"
+      },
+      {
+        "category": "PROJETO",
+        "learning": "Manter explicitamente em vitalia-docs/docs/ o Oráculo Estado-Alvo (CONTRATOS_WORKFLOWS_SDD.md) separado do Espelho Estado Atual (CONTRATOS_ESTADO_ATUAL_KIT.md) elimina ambiguidade entre o código vigente e o alvo da próxima spec.",
+        "rationale": "Permite planejar correções e a Spec 010 com rastreabilidade direta sem poluir docs/ com dezenas de handoffs antigos.",
+        "trigger_event": "Reorganização e limpeza de vitalia-docs/docs/",
+        "source_origin": "vitalia-docs",
+        "id": "2d5d255d",
+        "type": "learning",
+        "timestamp": "30-11-2026 15:16:01(GMT-04:00)",
+        "machine_id": "72a556ad"
+      },
+      {
+        "category": "KIT",
+        "learning": "A inspeção direta de vitalia-kit/source/layers/grounding/overlays/ revelou apenas clinical_health.yaml e stack_fullstack.yaml (não health.yaml/web.yaml/etc.), e a varredura de .vitalia/ identificou .vitalia/agent_preserver.manifest.json (#35) e .vitalia/extensions.yml (#36) descobertos por schemas.",
+        "rationale": "Garante 100% de cobertura OpenAPI 3.0.3 (36 schemas) sobre todo JSON/JSONL/YAML e evita erro de caminho na Spec 010.",
+        "id": "0af3784e",
+        "type": "learning",
+        "timestamp": "27-11-2026 10:42:05(GMT-04:00)",
+        "machine_id": "72a556ad",
+        "source_origin": "('servido', '72a556ad')"
+      },
+      {
+        "category": "KIT",
+        "learning": "O manual CONTRATOS_WORKFLOWS_SDD.md anterior possuía blocos .toml não parseáveis por tomllib, escala divergente em ambiguity_scoring (75.0 vs 30.0 real) e omissão de gp_converge.yaml; validar o documento programaticamente contra tomllib, jsonschema e Guardrail G1 elimina deriva normativa.",
+        "rationale": "Garante que o manual sirva de oráculo direto para testes automatizados de paridade nas Specs 009 e 010.",
+        "id": "2207893f",
+        "type": "learning",
+        "timestamp": "27-11-2026 06:07:40(GMT-04:00)",
+        "machine_id": "72a556ad",
+        "source_origin": "('servido', '72a556ad')"
+      },
+      {
+        "category": "KIT",
+        "learning": "33 de 34 workflows não referenciam schemas e GuardianContextV2 não injeta schemas JSON no envelope §11; 14 workflows estão reduzidos a stubs de 8 linhas e 13 têm reads/writes vazios.",
+        "rationale": "Auditoria automatizada sobre extensions/*.toml compilados confrontada com CONTRATOS_WORKFLOWS_SDD.md mostrou que a compressão de prompts perdeu protocolos, comandos CLI e contratos de arquivos.",
+        "id": "9c50f07b",
+        "type": "learning",
+        "timestamp": "26-11-2026 17:01:05(GMT-04:00)",
+        "machine_id": "72a556ad",
+        "source_origin": "servido"
+      },
+      {
+        "category": "KIT",
+        "learning": "sdd_ambiguity_scorer.py usa json.loads em arquivos YAML, lê chaves inexistentes (weights/severity_multipliers) e vitalia_handoff.py create não aceita as flags usadas nos contratos; defeitos invisíveis a testes que usam fixtures próprias.",
+        "rationale": "Leitura do código confrontada com os contratos dos workflows e com os schemas reais revelou divergências que os testes unitários mockados não detectam.",
+        "id": "f8c30b8f",
+        "type": "learning",
+        "timestamp": "26-11-2026 17:01:05(GMT-04:00)",
+        "machine_id": "72a556ad",
+        "source_origin": "servido"
+      },
+      {
+        "category": "KIT",
+        "learning": "index.jsonl só é alimentado por vitalia_hook_runner (context/); scan_environment varre o disco enquanto vitalia_tmp_cleanup depende do índice, deixando arquivos órfãos sem limpeza.",
+        "rationale": "Comprovado em vitalia-docs: 15 .json físicos em context/ contra 12 entradas no index.jsonl.",
+        "id": "e83f3e72",
+        "type": "learning",
+        "timestamp": "26-11-2026 17:01:05(GMT-04:00)",
+        "machine_id": "72a556ad",
+        "source_origin": "servido"
+      },
+      {
+        "category": "PROJETO",
+        "learning": "Specs grandes degradam a qualidade; dividir em Spec 009 (código Python determinístico e schemas) e Spec 010 (contratos declarativos .toml/catálogos) preserva a maturidade do MVP.",
+        "rationale": "Orientação explícita do usuário após a degradação observada nos turnos anteriores por excesso de escopo.",
+        "id": "92d4cb16",
+        "type": "learning",
+        "timestamp": "26-11-2026 17:01:05(GMT-04:00)",
+        "machine_id": "72a556ad",
+        "source_origin": "servido"
+      },
+      {
+        "category": "KIT",
+        "learning": "A inspeção direta do código-fonte revelou defeitos invisíveis via --help: research.toml com prompt de Revisor Científico (recursão infinita) e incompatibilidade de nomes de campos entre evidence_record.schema.json, vitalia_grounding_validator.py --mode evidence e grounding_audit_renderer.py.",
+        "rationale": "Validar contratos reais lendo o código e schemas em conjunto evita falsos positivos de prontidão quando testes unitários mockam campos divergentes.",
+        "id": "44898aa7",
+        "type": "learning",
+        "timestamp": "25-11-2026 20:00:43(GMT-04:00)",
+        "machine_id": "72a556ad",
+        "source_origin": "('servido', '72a556ad')"
+      },
+      {
+        "id": "L-20261124-02",
+        "type": "learning",
+        "category": "KIT",
+        "learning": "Alterações em source/layers/ (gp_*.yaml, constitution/base.yaml, extensions/*.toml) são a única fonte de verdade compilada por vitalia_layer_compiler.py; editar profiles/ ou extensions/ compilados gera deriva, e achatar chaves (phase/role/guardrails sem phase_guardrails) silencia GuardianContextV2 com {}.",
+        "rationale": "Auditoria direta em git@github.com:andreticba/vitalia-kit.git e execução real do hook brainstorming.toml mostraram phase_guardrails: {} e phase_profiles: {} vazios no envelope.",
+        "machine_id": "72a556ad",
+        "timestamp": "24-11-2026 20:36(GMT-04:00)"
+      },
+      {
+        "id": "L-20261124-01",
+        "type": "learning",
+        "category": "KIT",
+        "learning": "A auditoria comparativa com kit_src, vitalia-kit/source e execução real em sandbox isolado revelou discrepâncias de caminhos (Camada 3), validadores ausentes em constitution.yaml e divergência entre CONTRATOS_WORKFLOWS_SDD.md e os TOMLs/GPs compilados.",
+        "rationale": "Testes executados diretamente no runtime isolado e com repositórios GitHub reais expõem falhas de integração (ex.: históricos Git divergentes e imports sem sys.path) invisíveis em testes unitários mockados.",
+        "machine_id": "72a556ad",
+        "timestamp": "24-11-2026 10:21(GMT-04:00)"
+      }
+    ],
+    "schemas": {
+      "vitalia-handoff-v1.0.0.json": {
+        "description": "Schema polimorfico de transferencia de contexto inter-agente do Vitalia Kit v0.0.1 (OpenAPI 3.0 Puro - P11).",
+        "type": "object",
+        "required": [
+          "schema_type",
+          "schema_version",
+          "envelope",
+          "intent",
+          "session_snapshot",
+          "routing"
+        ],
+        "properties": {
+          "schema_type": {
+            "type": "string",
+            "enum": [
+              "workflow_handoff"
+            ]
+          },
+          "schema_version": {
+            "type": "string",
+            "enum": [
+              "1.0.0"
+            ]
+          },
+          "envelope": {
+            "type": "object",
+            "required": [
+              "handoff_id",
+              "created_at",
+              "ttl_seconds",
+              "source_workflow",
+              "target_workflow",
+              "direction",
+              "machine_id",
+              "status"
+            ],
+            "properties": {
+              "handoff_id": {
+                "type": "string",
+                "description": "UUID v4 unico por evento de handoff"
+              },
+              "created_at": {
+                "type": "string"
+              },
+              "ttl_seconds": {
+                "type": "integer",
+                "description": "Tempo de vida do arquivo em segundos"
+              },
+              "source_workflow": {
+                "type": "string",
+                "description": "Workflow emissor do handoff"
+              },
+              "target_workflow": {
+                "type": "string",
+                "description": "Workflow receptor do handoff"
+              },
+              "direction": {
+                "type": "string",
+                "enum": [
+                  "forward",
+                  "reverse",
+                  "fallback"
+                ],
+                "description": "Direcao da transicao de contexto: forward, reverse ou fallback."
+              },
+              "machine_id": {
+                "type": "string",
+                "description": "SHA256[:8] de VITALIA_MACHINE_NAME ou hostname"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "pending",
+                  "consumed",
+                  "expired"
+                ]
+              }
+            }
+          },
+          "intent": {
+            "type": "object",
+            "required": [
+              "intent_type",
+              "source_input",
+              "normalized_summary",
+              "confidence"
+            ],
+            "properties": {
+              "intent_type": {
+                "type": "string",
+                "enum": [
+                  "brainstorming_to_route",
+                  "route_to_brainstorming",
+                  "route_dispatch",
+                  "brainstorming_delegate",
+                  "subagent_response",
+                  "sdd_pipeline_advance",
+                  "session_action"
+                ]
+              },
+              "source_input": {
+                "type": "string"
+              },
+              "normalized_summary": {
+                "type": "string"
+              },
+              "confidence": {
+                "type": "number"
+              },
+              "match_level": {
+                "type": "string",
+                "enum": [
+                  "keyword",
+                  "semantic",
+                  "fallback"
+                ]
+              },
+              "match_source": {
+                "type": "string"
+              },
+              "target_command": {
+                "type": "string"
+              },
+              "detected_domain": {
+                "type": "string"
+              },
+              "domain_hint": {
+                "type": "string"
+              },
+              "pipeline_stage": {
+                "type": "string",
+                "enum": [
+                  "brainstorming",
+                  "specify",
+                  "plan",
+                  "tasks",
+                  "implement",
+                  "converge"
+                ]
+              },
+              "feature_context": {
+                "type": "string"
+              }
+            }
+          },
+          "session_snapshot": {
+            "type": "object",
+            "required": [
+              "active_feature",
+              "machine_id"
+            ],
+            "properties": {
+              "active_feature": {
+                "type": "string"
+              },
+              "p0": {
+                "type": "string"
+              },
+              "machine_id": {
+                "type": "string"
+              },
+              "env_summary": {
+                "type": "object"
+              }
+            }
+          },
+          "routing": {
+            "type": "object",
+            "required": [
+              "confirmed_by_user",
+              "suggested_command",
+              "fallback_used"
+            ],
+            "properties": {
+              "confirmed_by_user": {
+                "type": "boolean"
+              },
+              "confirmation_timestamp": {
+                "type": "string"
+              },
+              "suggested_command": {
+                "type": "string"
+              },
+              "fallback_used": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "brainstorming_intents.schema.json": {
+        "type": "object",
+        "required": [
+          "schema_type",
+          "schema_version",
+          "domains"
+        ],
+        "properties": {
+          "schema_type": {
+            "type": "string",
+            "enum": [
+              "brainstorming_intents"
+            ]
+          },
+          "schema_version": {
+            "type": "string"
+          },
+          "domains": {
+            "type": "object"
+          }
+        }
+      },
+      "dynamic_questioning.schema.json": {
+        "type": "object",
+        "required": [
+          "schema_type",
+          "schema_version",
+          "domains"
+        ],
+        "properties": {
+          "schema_type": {
+            "type": "string",
+            "enum": [
+              "dynamic_questioning"
+            ]
+          },
+          "schema_version": {
+            "type": "string"
+          },
+          "last_curated_at": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "domains": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "estimated_tokens": 5812,
+    "token_budget": 0
+  }
+}
