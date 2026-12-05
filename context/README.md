@@ -1,9 +1,9 @@
-<!-- README.md | Vitalia Kit v0.0.1 | 30-11-2026 15:17(GMT-04:00) -->
-**README.md | Vitalia Kit v0.0.1 | 30-11-2026 15:17(GMT-04:00)**
+<!-- README.md | Vitalia Kit v0.0.1 | 05-12-2026 10:07(GMT-04:00) -->
+**README.md | Vitalia Kit v0.0.1 | 05-12-2026 10:07(GMT-04:00)**
 
 # Context — Nível 1
 
-![categoria](https://img.shields.io/badge/categoria-context-blue) ![itens](https://img.shields.io/badge/itens-16-green)
+![categoria](https://img.shields.io/badge/categoria-context-blue) ![itens](https://img.shields.io/badge/itens-21-green)
 
 [Voltar ao Painel Principal](../README.md)
 
@@ -25,5 +25,10 @@
 | session-start_346cf2f75d29 | session-start context (72a556ad) | [72a556ad/session-start_346cf2f75d29.md](./72a556ad/session-start_346cf2f75d29.md) |
 | session-end_a089137402cf | session-end context (72a556ad) | [72a556ad/session-end_a089137402cf.md](./72a556ad/session-end_a089137402cf.md) |
 | session-consolidate_1e5f37e8acb3 | session-consolidate context (72a556ad) | [72a556ad/session-consolidate_1e5f37e8acb3.md](./72a556ad/session-consolidate_1e5f37e8acb3.md) |
+| session-start_be52acd4c30a | session-start context (72a556ad) | [72a556ad/session-start_be52acd4c30a.md](./72a556ad/session-start_be52acd4c30a.md) |
+| brainstorming_ae1e85d9398d | brainstorming context (72a556ad) | [72a556ad/brainstorming_ae1e85d9398d.md](./72a556ad/brainstorming_ae1e85d9398d.md) |
+| brainstorming_78adcf8506d0 | brainstorming context (72a556ad) | [72a556ad/brainstorming_78adcf8506d0.md](./72a556ad/brainstorming_78adcf8506d0.md) |
+| session-end_300a339a0750 | session-end context (72a556ad) | [72a556ad/session-end_300a339a0750.md](./72a556ad/session-end_300a339a0750.md) |
+| session-consolidate_868ce21b5ceb | session-consolidate context (72a556ad) | [72a556ad/session-consolidate_868ce21b5ceb.md](./72a556ad/session-consolidate_868ce21b5ceb.md) |
 
-*Gerado em 30-11-2026 15:17(GMT-04:00) — Vitalia Kit v0.0.1*
+*Gerado em 05-12-2026 10:07(GMT-04:00) — Vitalia Kit v0.0.1*

@@ -1,5 +1,5 @@
-<!-- README.md | Vitalia Kit v0.0.1 | 30-11-2026 15:17(GMT-04:00) -->
-**README.md | Vitalia Kit v0.0.1 | 30-11-2026 15:17(GMT-04:00)**
+<!-- README.md | Vitalia Kit v0.0.1 | 05-12-2026 10:07(GMT-04:00) -->
+**README.md | Vitalia Kit v0.0.1 | 05-12-2026 10:07(GMT-04:00)**
 
 # Data Storage Dashboard — Nível 0
 
@@ -7,7 +7,7 @@
 
 | Categoria | Itens | Link |
 |-----------|-------|------|
-| context | 16 | [context](./context/README.md) |
+| context | 21 | [context](./context/README.md) |
 | handoffs | 0 | [handoffs](./handoffs/README.md) |
 | diagnostics | 0 | diagnostics |
 | research | 0 | [research](./research/README.md) |
@@ -18,6 +18,6 @@
 | reviews | 0 | [reviews](./reviews/README.md) |
 | specs | 0 | [specs](./specs/README.md) |
 
-**Total**: 16 itens em 10 categorias.
+**Total**: 21 itens em 10 categorias.
 
-*Gerado em 30-11-2026 15:17(GMT-04:00) — Vitalia Kit v0.0.1*
+*Gerado em 05-12-2026 10:07(GMT-04:00) — Vitalia Kit v0.0.1*
